@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soweto Creamery | Design by Automania</title>
+    
+    <!-- Fonts: Playfair (Premium) + Plus Jakarta Sans (Geometric/Friendly) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* AUTOMANIA DESIGN SYSTEM - SOWETO SUNSHINE PALETTE */
+            
+            /* Bases */
+            --canvas-white: #FFFFFF;
+            --canvas-offwhite: #FAFAFA;
+            --glass-surface: rgba(255, 255, 255, 0.65);
+            
+            /* Typography */
+            --text-ink: #111111;
+            --text-graphite: #4A4A4A;
+            
+            /* Accents (High Saturation) */
+            --pop-pink: #FF005C;
+            --sun-yellow: #FFD600;
+            --accent-gradient: linear-gradient(135deg, #FF005C 0%, #FFD600 100%);
+            
+            /* UI Dynamics */
+            --radius-soft: 24px;
+            --radius-pill: 100px;
+            --shadow-float: 0 20px 40px -10px rgba(255, 0, 92, 0.15);
+            --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            
+            /* Spacing */
+            --container-width: 90vw;
+            --max-width: 1400px;
+        }
+
+        /* 1. RESET & UTILITIES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--canvas-white);
+            color: var(--text-ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        p {
+            line-height: 1.7;
+            color: var(--text-graphite);
+            font-size: 1.1rem;
+        }
+
+        img { width: 100%; height: auto; display: block; object-fit: cover; }
+
+        /* 2. NAVIGATION - Glass Strip */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 16px 32px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-ink);
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-ink);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--pop-pink); }
+
+        .nav-cta {
+            background: var(--text-ink);
+            color: white;
+            padding: 10px 24px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        
+        .nav-cta:hover { transform: scale(1.05); }
+
+        /* 3. HERO - High Key & Energetic */
+        header.hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5vw;
+            overflow: hidden;
+        }
+
+        /* Ambient Blobs for "Sunny" Feel */
+        .ambient-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: pulse 8s infinite alternate;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #FFF0F5; }
+        .blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: #FFFDE7; }
+
+        @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+
+        .hero-content { z-index: 2; max-width: 900px; }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            color: var(--text-ink);
+        }
+
+        .hero h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Image - Floating "Food Porn" */
+        .hero-visual {
+            margin-top: 40px;
+            position: relative;
+            width: 100%;
+            height: 40vh;
+            border-radius: var(--radius-soft);
+            overflow: hidden;
+            box-shadow: var(--shadow-float);
+        }
+        
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* High Saturation Boost */
+            filter: saturate(1.1) contrast(1.05); 
+            transform: scale(1.05);
+            transition: transform 2s ease;
+        }
+
+        header.hero:hover .hero-visual img { transform: scale(1); }
+
+        /* 4. CONTENT SECTIONS */
+        section { padding: 120px 5vw; max-width: var(--max-width); margin: 0 auto; }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--pop-pink);
+            margin-bottom: 16px;
+        }
+
+        /* 5. STORY - Asymmetric Layout */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .story-img-container {
+            position: relative;
+        }
+
+        .story-img {
+            border-radius: var(--radius-soft);
+            box-shadow: 20px 20px 0 var(--sun-yellow); /* Pop Art Shadow */
+            transition: transform 0.4s ease;
+        }
+        
+        .story-img:hover { transform: translate(-5px, -5px); }
+
+        /* 6. MENU - Glassmorphism Cards */
+        .menu-bg {
+            background: linear-gradient(180deg, var(--canvas-white) 0%, #FFF5F8 100%);
+            border-radius: 40px;
+            margin: 0 2vw;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .glass-card {
+            background: var(--glass-surface);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        /* Frosted Effect Enhancement */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            backdrop-filter: blur(20px);
+            z-index: -1;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-float);
+            border-color: white;
+        }
+
+        .flavor-badge {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--sun-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-ink);
+        }
+
+        .glass-card h3 { font-size: 1.8rem; margin-bottom: 10px; }
+        .glass-card .price { 
+            color: var(--pop-pink); 
+            font-weight: 700; 
+            font-size: 1.1rem; 
+            display: block; 
+            margin-bottom: 20px;
+        }
+
+        /* 7. OBSIDIAN & CANDY CTA */
+        .cta-wrapper {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 999;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 24px 48px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 15px 30px rgba(255, 0, 92, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid white; /* Crisp white border separation */
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 20px 40px rgba(255, 214, 0, 0.5);
+        }
+
+        /* 8. FOOTER */
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--canvas-white);
+            border-top: 1px solid #eee;
+        }
+
+        footer h2 { font-size: 2.5rem; margin-bottom: 20px; }
+
+        /* SCROLL ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .story-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+            .nav-links { display: none; }
+            .cta-wrapper { right: 50%; transform: translateX(50%); bottom: 30px; width: max-content; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light blob-1"></div>
+    <div class="ambient-light blob-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="brand">SOWETO CREAMERY.</div>
+        <div class="nav-links">
+            <a href="#story">Our Roots</a>
+            <a href="#flavors">Flavors</a>
+            <a href="#community">Community</a>
+        </div>
+        <a href="#order" class="nav-cta">Order Now</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="section-tag">Est. 2024 • Soweto, ZA</span>
+            <h1>High-End Craft.<br><span>Township Soul.</span></h1>
+            <p>Experience the vibrant fusion of French pastry techniques and the electric energy of Soweto. Hand-churned daily.</p>
+            
+            <div class="hero-visual reveal">
+                <!-- High saturation, sunny image -->
+                <img src="https://images.unsplash.com/photo-1549395156-e8c1e9f43adf?q=80&w=2800&auto=format&fit=crop" alt="Vibrant Gourmet Ice Cream">
+            </div>
+        </div>
+    </header>
+
+    <!-- Story Section -->
+    <section id="story">
+        <div class="story-grid">
+            <div class="story-txt reveal">
+                <span class="section-tag">The Origin</span>
+                <h2>Sunshine in Every Scoop</h2>
+                <p>We believe that luxury shouldn't be whispered; it should be shouted from the rooftops. Soweto Creamery brings the meticulous detail of artisanal dessert making to the vibrant streets of Orlando West.</p>
+                <p style="margin-top:20px">Our kitchen is an open canvas where bold African flavors meet classic creamery traditions. It's loud, it's colorful, and it's unapologetically premium.</p>
+            </div>
+            <div class="story-img-container reveal">
+                <!-- Using a bright, community focused image -->
+                <img src="https://images.unsplash.com/photo-1517260739337-6799d239ce83?q=80&w=2000&auto=format&fit=crop" alt="Ice Cream in the Sun" class="story-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="flavors" class="menu-bg">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;" class="reveal">
+            <span class="section-tag">The Drop • Season 01</span>
+            <h2>Curated Coolness</h2>
+            <p>Small batch runs. Once they're gone, they're gone.</p>
+        </div>
+
+        <div class="card-grid">
+            <!-- Flavor 1 -->
+            <div class="glass-card reveal">
+                <div class="flavor-badge">01</div>
+                <h3>Neon Berry</h3>
+                <span class="price">R 65</span>
+                <p>A punchy sorbet blend of hibiscus and raspberry, finished with a candied ginger zest. Vegan & Vivid.</p>
+            </div>
+
+            <!-- Flavor 2 -->
+            <div class="glass-card reveal">
+                <div class="flavor-badge">02</div>
+                <h3>Gold Teeth</h3>
+                <span class="price">R 75</span>
+                <p>Burnt caramel gelato loaded with honeycomb shards and edible 24k gold leaf. Richness you can taste.</p>
+            </div>
+
+            <!-- Flavor 3 -->
+            <div class="glass-card reveal">
+                <div class="flavor-badge">03</div>
+                <h3>Sunday Kos</h3>
+                <span class="price">R 70</span>
+                <p>Malva pudding chunks folded into a custard cream base with apricot jam swirls. A hug in a bowl.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating CTA -->
+    <div class="cta-wrapper">
+        <a href="#" class="btn-primary">Secure Your Scoop</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="reveal">
+            <h2>See you in the streets.</h2>
+            <p>© 2026 Soweto Creamery • Designed by Automania</p>
+        </div>
+    </footer>
+
+    <!-- Animation Script -->
+    <script>
+        // Simple Intersection Observer for scroll reveals
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
